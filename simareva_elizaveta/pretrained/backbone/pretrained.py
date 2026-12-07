@@ -4,11 +4,6 @@ from torchvision.models import resnet101, ResNet101_Weights
 
 
 def load_imagenet_weights(backbone):
-    """Копирует веса torchvision ResNet-101 в нашу реализацию ResNet.
-
-    Загружаются только stem и residual stages. Классификационная голова
-    torchvision (fc) не используется.
-    """
     source = resnet101(weights=ResNet101_Weights.DEFAULT)
     source_state = source.state_dict()
     target_state = backbone.state_dict()
@@ -19,7 +14,7 @@ def load_imagenet_weights(backbone):
     for suffix in ("weight", "bias", "running_mean", "running_var", "num_batches_tracked"):
         mapped[f"stem.conv1.norm.{suffix}"] = source_state[f"bn1.{suffix}"]
 
-    # layer1..layer4 torchvision соответствуют res2..res5 в нашей модели.
+    # layer1..layer4 torchvision соответствуют res2..res5 в модели.
     for stage_idx in range(1, 5):
         target_stage = f"res{stage_idx + 1}"
         source_stage = f"layer{stage_idx}"

@@ -1,4 +1,3 @@
-"""Минимальный интерфейс Backbone и описание выходных карт признаков."""
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 import torch.nn as nn
@@ -23,7 +22,6 @@ class Backbone(nn.Module, ABC):
 
     @property
     def size_divisibility(self):
-        """Размер входа желательно делать кратным максимальному stride."""
         return 0
 
     def output_shape(self):
